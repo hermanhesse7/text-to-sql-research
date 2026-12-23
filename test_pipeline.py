@@ -1,35 +1,24 @@
-
-from dotenv import load_dotenv
-
 from text_to_sql.pipeline import TextToSQLPipeline
-from text_to_sql.validation.sql_validator import SQLValidationError
 
 
-def main() -> None:
-    load_dotenv()
+pipeline = TextToSQLPipeline()
 
-    pipeline = TextToSQLPipeline()
+question = "Find the first and last names of people who have travelled to Italy."
 
-    question = "Find the first and last names of people who have travelled to Italy."
+result = pipeline.run(question)
 
-    print("\nNATURAL LANGUAGE QUESTION")
-    print(question)
+print("\nNATURAL LANGUAGE QUESTION")
+print(question)
 
-    try:
-        generated_sql = pipeline.generate_sql(question)
+print("\nGENERATED AND VALIDATED SQL")
+print(result.sql)
 
-        print("\nGENERATED AND VALIDATED SQL")
-        print(generated_sql)
+print("\nQUERY RESULTS")
+print("Columns:", result.query_result.columns)
 
-        print("\nPipeline completed successfully!")
+for row in result.query_result.rows:
+    print(row)
 
-    except SQLValidationError as exc:
-        print(f"\nSQL validation failed: {exc}")
-
-    except Exception as exc:
-        print(f"\nPipeline failed: {exc}")
-        raise
-
-
-if __name__ == "__main__":
-    main()
+print("\nEXECUTION SUMMARY")
+print("Rows returned:", result.query_result.row_count)
+print("Results truncated:", result.query_result.truncated)
