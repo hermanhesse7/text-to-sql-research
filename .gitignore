@@ -47,8 +47,8 @@ checkpoints/
 runs/
 
 # Private or large datasets
-data/raw/
-data/private/
+# data/raw/
+# data/private/
 
 # Generated documentation
 site/
